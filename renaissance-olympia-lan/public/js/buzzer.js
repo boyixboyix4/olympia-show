@@ -156,7 +156,7 @@
   function getSceneDisplayName(scene) {
     if (scene === 'round1') return 'Đợt 1 • Câu ' + (state.round1.currentIndex + 1) + '/20';
     if (scene === 'summary1') return 'Bảng Điểm Đợt 1';
-    if (scene === 'round2') return state.round2.activeRowId ? 'Đợt 2 • Hàng ' + state.round2.activeRowId : 'Đợt 2 • Ô chữ TÁI SINH';
+    if (scene === 'round2') return state.round2.activeRowId ? 'Đợt 2 • Hàng ' + state.round2.activeRowId : 'Đợt 2 • Giải Mã Ô Chữ';
     if (scene === 'summary2') return 'Bảng Tổng Kết Chung Cuộc';
     return 'Màn hình chờ';
   }

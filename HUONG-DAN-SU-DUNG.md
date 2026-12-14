@@ -48,7 +48,7 @@ Trong kho mã nguồn này có **3 phiên bản web** (xếp theo thứ tự khu
    - **Vàng kim (`👑 ĐỘI BẠN GIÀNH QUYỀN TRẢ LỜI!`):** Đội bạn đã thắng còi.
    - **Xanh đêm (`⏱️ ĐỘI [X] ĐÃ BẤM NHANH HƠN`):** Hiển thị độ trễ thực tế so với đội thắng.
    - **Đỏ sẫm (`🚫 ĐỘI BẠN ĐÃ MẤT LƯỢT Ở CÂU NÀY`):** Đội đã trả lời sai ở câu/hàng này.
-   - **Nút phụ Đợt 2 (`⚡ ĐOÁN TỪ KHÓA TÁI SINH`):** Chỉ hiện ở Đợt 2 khi MC bật quyền đoán từ khóa dọc; đoán sai sẽ bị khóa riêng quyền đoán từ khóa đến hết vòng.
+   - **Nút phụ Đợt 2 (`⚡ ĐOÁN TỪ KHÓA HÀNG DỌC`):** Chỉ hiện ở Đợt 2 khi MC bật quyền đoán từ khóa dọc; đoán sai sẽ bị khóa riêng quyền đoán từ khóa đến hết vòng.
 
 #### Màn hình 3: Bàn Đạo diễn MC (`/control`)
 - **Thanh chuyển cảnh trên cùng:** `Màn hình Chờ` | `Đợt 1: Trắc Nghiệm` | `Bảng Điểm Đợt 1` | `Đợt 2: Ô Chữ TÁI SINH` | `Tổng Kết Chung Cuộc`.

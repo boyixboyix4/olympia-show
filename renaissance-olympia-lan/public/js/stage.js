@@ -200,7 +200,7 @@
       banner.classList.toggle('is-keyword-buzz', isKw);
       iconEl.textContent = isKw ? '⚡' : '🔔';
       textEl.textContent = isKw
-        ? buzz.teamName.toUpperCase() + ' GIÀNH QUYỀN ĐOÁN TỪ KHÓA “TÁI SINH”!'
+        ? buzz.teamName.toUpperCase() + ' GIÀNH QUYỀN ĐOÁN TỪ KHÓA HÀNG DỌC!'
         : buzz.teamName.toUpperCase() + ' GIÀNH QUYỀN TRẢ LỜI!';
     }
   }
