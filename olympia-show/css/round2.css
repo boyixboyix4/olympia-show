@@ -1,0 +1,917 @@
+/* ==========================================================================
+   OLYMPIA SHOW — ROUND 2: Ô CHỮ PHỤC HƯNG (Stage 16:9 & Control Console)
+   Midnight Navy #081324 + Burnished Gold #D4AF37 + 3D Tile Flip + Lora Serif
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. STAGE VIEW (AUDIENCE 16:9 SCREEN — 100% CLEAN, ZERO CONTROLS)
+   -------------------------------------------------------------------------- */
+
+.r2-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(2.5 * var(--u)) calc(4.2 * var(--u)) calc(2.1 * var(--u));
+  overflow: hidden;
+
+  /* Rich fallback gradient if assets/bg-round2.png is absent */
+  background-color: #081324;
+  background-image:
+    radial-gradient(ellipse at 50% 34%, rgba(28, 56, 98, 0.42) 0%, rgba(8, 19, 36, 0.72) 60%, rgba(4, 10, 20, 0.94) 100%),
+    linear-gradient(125deg, #071122 0%, #0e203c 48%, #071224 100%);
+}
+
+/* Primary local Renaissance marble/astrolabe backdrop (auto-loaded) */
+.r2-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('../assets/bg-round2.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Atmospheric broadcast lighting & subtle vignette over backdrop */
+.r2-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(212, 175, 55, 0.06) 0%, transparent 56%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(3, 8, 18, 0.52) 100%);
+  pointer-events: none;
+}
+
+/* Upper ~74%: Crossword Grid Area */
+.r2-board-zone {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.r2-grid {
+  --r2-cols: 12;
+  --r2-cell: calc(4.72 * var(--u));
+  --r2-gap-x: calc(0.42 * var(--u));
+  --r2-gap-y: calc(0.5 * var(--u));
+
+  display: grid;
+  grid-template-columns: calc(4.6 * var(--u)) calc(1.5 * var(--u)) repeat(var(--r2-cols), var(--r2-cell));
+  grid-auto-rows: var(--r2-cell);
+  column-gap: var(--r2-gap-x);
+  row-gap: var(--r2-gap-y);
+  align-items: center;
+  justify-items: center;
+}
+
+/* Fixed Far-Left Column: 7 Diamond Badges (1..7) */
+.r2-badge-cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.r2-diamond {
+  position: relative;
+  width: calc(3.15 * var(--u));
+  height: calc(3.15 * var(--u));
+  transform: rotate(45deg);
+  border-radius: calc(0.28 * var(--u));
+  background: linear-gradient(145deg, #1b2f4d 0%, #0a162b 58%, #152845 100%);
+  border: calc(0.15 * var(--u)) solid #c89d3c;
+  box-shadow:
+    0 calc(0.25 * var(--u)) calc(0.8 * var(--u)) rgba(0, 0, 0, 0.72),
+    inset 0 0 0 calc(0.12 * var(--u)) rgba(10, 20, 38, 0.9),
+    inset 0 0 0 calc(0.2 * var(--u)) rgba(235, 200, 108, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.r2-diamond::before {
+  content: '';
+  position: absolute;
+  inset: calc(-0.34 * var(--u));
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  border-radius: calc(0.36 * var(--u));
+  pointer-events: none;
+}
+
+.r2-badge-num {
+  transform: rotate(-45deg);
+  font-family: var(--font-display);
+  font-size: calc(1.75 * var(--u));
+  font-weight: 700;
+  color: #fff6dc;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.r2-badge-cell.is-active .r2-diamond {
+  transform: rotate(45deg) scale(1.1);
+  border-color: #ffe89e;
+  background: linear-gradient(145deg, #d8ad42 0%, #9b6c16 100%);
+  box-shadow:
+    0 0 calc(1.6 * var(--u)) rgba(244, 216, 124, 0.85),
+    0 0 calc(0.55 * var(--u)) rgba(255, 245, 200, 0.9),
+    inset 0 0 0 calc(0.12 * var(--u)) rgba(18, 30, 52, 0.35);
+}
+
+.r2-badge-cell.is-active .r2-badge-num {
+  color: #081324;
+  text-shadow: 0 1px 0 rgba(255, 245, 204, 0.7);
+}
+
+.r2-badge-cell.is-solved:not(.is-active) .r2-diamond {
+  border-color: #e6c367;
+  box-shadow:
+    0 0 calc(0.95 * var(--u)) rgba(212, 175, 55, 0.42),
+    inset 0 0 0 calc(0.14 * var(--u)) rgba(212, 175, 55, 0.25);
+}
+
+.r2-badge-cell.is-solved:not(.is-active) .r2-badge-num {
+  color: #f8de86;
+}
+
+/* Individual Crossword Tile (3D Card Flip Container) */
+.r2-tile {
+  position: relative;
+  width: var(--r2-cell);
+  height: var(--r2-cell);
+  perspective: 950px;
+}
+
+.r2-tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--flip-delay, 0ms);
+}
+
+.r2-tile.is-flipped .r2-tile-inner {
+  transform: rotateY(180deg);
+}
+
+.r2-tile-face {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(0.32 * var(--u));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Front (Hidden) — Faceted Dark Sapphire-Obsidian Glass matching reference mockup */
+.r2-tile-front {
+  background:
+    linear-gradient(135deg, rgba(46, 74, 114, 0.65) 0%, rgba(16, 30, 52, 0.94) 48%, rgba(8, 17, 32, 0.98) 51%, rgba(24, 43, 72, 0.92) 100%);
+  border: calc(0.13 * var(--u)) solid #b8923e;
+  box-shadow:
+    0 calc(0.28 * var(--u)) calc(0.75 * var(--u)) rgba(0, 0, 0, 0.68),
+    inset 0 0 0 calc(0.15 * var(--u)) rgba(7, 15, 28, 0.85),
+    inset 0 0 0 calc(0.22 * var(--u)) rgba(226, 193, 108, 0.35),
+    inset 0 calc(0.18 * var(--u)) calc(0.45 * var(--u)) rgba(255, 255, 255, 0.08);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+/* Gloss sheen diagonal bevel */
+.r2-tile-front::after {
+  content: '';
+  position: absolute;
+  inset: calc(0.25 * var(--u));
+  border-radius: calc(0.16 * var(--u));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 48%, transparent 50%, rgba(0, 0, 0, 0.22) 100%);
+  pointer-events: none;
+}
+
+/* Back (Revealed Letter) — Royal Navy Velvet + Crisp Ivory Serif */
+.r2-tile-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #1b3662 0%, #0d1f3e 55%, #09162d 100%);
+  border: calc(0.15 * var(--u)) solid #e6c465;
+  box-shadow:
+    0 calc(0.32 * var(--u)) calc(0.85 * var(--u)) rgba(0, 0, 0, 0.72),
+    inset 0 0 0 calc(0.13 * var(--u)) rgba(8, 17, 34, 0.65),
+    inset 0 0 calc(0.9 * var(--u)) rgba(212, 175, 55, 0.22);
+}
+
+.r2-tile-letter {
+  font-family: var(--font-display);
+  font-size: calc(2.55 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fffaf0;
+  text-shadow:
+    0 calc(0.12 * var(--u)) calc(0.32 * var(--u)) rgba(0, 0, 0, 0.85),
+    0 0 calc(0.55 * var(--u)) rgba(255, 238, 180, 0.25);
+  transform: translateY(calc(-0.04 * var(--u)));
+}
+
+/* Vertical Keyword Column ("TÁI SINH") — Luminous Burnished Gold */
+.r2-tile.is-key {
+  z-index: 3;
+}
+
+/* Side filigree decorative brackets on the vertical key column */
+.r2-tile.is-key::before,
+.r2-tile.is-key::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(0.28 * var(--u));
+  height: calc(2.6 * var(--u));
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, #f5d87e 25%, #fff0b8 50%, #f5d87e 75%, transparent 100%);
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.r2-tile.is-key::before {
+  left: calc(-0.18 * var(--u));
+}
+
+.r2-tile.is-key::after {
+  right: calc(-0.18 * var(--u));
+}
+
+.r2-tile.is-key .r2-tile-front {
+  background:
+    linear-gradient(135deg, #f8df90 0%, #d49f35 47%, #9c6a15 51%, #e5b84b 100%);
+  border: calc(0.16 * var(--u)) solid #fff0b5;
+  box-shadow:
+    0 0 calc(1.35 * var(--u)) rgba(236, 190, 70, 0.56),
+    0 calc(0.25 * var(--u)) calc(0.8 * var(--u)) rgba(0, 0, 0, 0.65),
+    inset 0 0 0 calc(0.14 * var(--u)) rgba(92, 58, 8, 0.55),
+    inset 0 0 0 calc(0.22 * var(--u)) rgba(255, 246, 204, 0.62);
+}
+
+.r2-tile.is-key .r2-tile-back {
+  background: linear-gradient(148deg, #fff5c8 0%, #f0c95c 44%, #c28d1e 100%);
+  border: calc(0.17 * var(--u)) solid #fff7d6;
+  box-shadow:
+    0 0 calc(1.75 * var(--u)) rgba(244, 206, 92, 0.78),
+    0 calc(0.28 * var(--u)) calc(0.9 * var(--u)) rgba(0, 0, 0, 0.7),
+    inset 0 0 0 calc(0.14 * var(--u)) rgba(120, 78, 12, 0.42),
+    inset 0 0 calc(0.85 * var(--u)) rgba(255, 255, 255, 0.45);
+}
+
+.r2-tile.is-key .r2-tile-letter {
+  color: #081324;
+  text-shadow:
+    0 1px 0 rgba(255, 250, 224, 0.8),
+    0 0 calc(0.35 * var(--u)) rgba(255, 245, 200, 0.5);
+}
+
+/* Active Row Border & Halo (Step 1 — Highlight Selected Row) */
+.r2-tile.is-row-active .r2-tile-front,
+.r2-tile.is-row-active .r2-tile-back {
+  border-color: #ffea9c;
+  box-shadow:
+    0 0 calc(1.15 * var(--u)) rgba(247, 217, 118, 0.72),
+    0 0 calc(0.35 * var(--u)) rgba(255, 247, 210, 0.9),
+    inset 0 0 calc(0.55 * var(--u)) rgba(247, 217, 118, 0.28);
+}
+
+.r2-tile.is-row-active.is-key .r2-tile-front,
+.r2-tile.is-row-active.is-key .r2-tile-back {
+  box-shadow:
+    0 0 calc(2.1 * var(--u)) rgba(255, 226, 120, 0.95),
+    0 0 calc(0.6 * var(--u)) rgba(255, 252, 232, 0.95),
+    inset 0 0 0 calc(0.14 * var(--u)) rgba(120, 78, 12, 0.35);
+}
+
+/* Vertical Column Hint Pulse (Nhấn mạnh cột dọc — no reveal!) */
+.r2-tile.is-key.is-col-pulse {
+  animation: r2KeyPulse 1.35s ease-in-out var(--pulse-delay, 0ms) 2;
+}
+
+@keyframes r2KeyPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: scale(1.11);
+    filter: brightness(1.42) drop-shadow(0 0 calc(1.4 * var(--u)) rgba(255, 224, 116, 0.95));
+  }
+}
+
+/* Keyword Victory Radiant Glow on the 7 vertical cells */
+.r2-tile.is-key.is-keyword-crowned .r2-tile-back {
+  animation: r2CrownGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes r2CrownGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 calc(1.8 * var(--u)) rgba(244, 206, 92, 0.85),
+      0 0 calc(0.6 * var(--u)) rgba(255, 248, 210, 0.9),
+      inset 0 0 calc(0.8 * var(--u)) rgba(255, 255, 255, 0.48);
+  }
+  50% {
+    box-shadow:
+      0 0 calc(2.9 * var(--u)) rgba(255, 226, 115, 1),
+      0 0 calc(1.1 * var(--u)) rgba(255, 252, 225, 1),
+      inset 0 0 calc(1.2 * var(--u)) rgba(255, 255, 255, 0.72);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bottom ~25%: Ornate Question Plaque & 15s Timer Strip (or Victory Banner)
+   -------------------------------------------------------------------------- */
+
+.r2-bottom-zone {
+  position: relative;
+  z-index: 3;
+  height: calc(13.8 * var(--u));
+  flex: 0 0 calc(13.8 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: calc(0.6 * var(--u));
+}
+
+.r2-question-plaque {
+  position: relative;
+  width: calc(84 * var(--u));
+  min-height: calc(11.6 * var(--u));
+  max-height: calc(13.0 * var(--u));
+  padding: calc(1.65 * var(--u)) calc(4.2 * var(--u)) calc(1.35 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: linear-gradient(180deg, rgba(13, 27, 49, 0.94) 0%, rgba(7, 16, 32, 0.97) 100%);
+  border: calc(0.16 * var(--u)) solid #d4af37;
+  border-radius: calc(1.3 * var(--u));
+  box-shadow:
+    0 calc(0.65 * var(--u)) calc(2.4 * var(--u)) rgba(0, 0, 0, 0.8),
+    0 0 calc(1.8 * var(--u)) rgba(212, 175, 55, 0.24),
+    inset 0 0 0 calc(0.24 * var(--u)) rgba(8, 17, 33, 0.9),
+    inset 0 0 0 calc(0.34 * var(--u)) rgba(235, 198, 102, 0.45);
+
+  opacity: 0;
+  transform: translateY(calc(1.6 * var(--u))) scale(0.985);
+  visibility: hidden;
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.38s ease;
+}
+
+.r2-question-plaque.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+/* Ornamental gold side medallions on the question plaque */
+.r2-question-plaque::before,
+.r2-question-plaque::after {
+  content: '❖';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(1.9 * var(--u));
+  color: #f4d87c;
+  text-shadow: 0 0 calc(0.9 * var(--u)) rgba(212, 175, 55, 0.85);
+  pointer-events: none;
+}
+
+.r2-question-plaque::before {
+  left: calc(1.3 * var(--u));
+}
+
+.r2-question-plaque::after {
+  right: calc(1.3 * var(--u));
+}
+
+/* Top Gold Spotlight Glow + 15s Timer Bar nestled at top edge of question plaque */
+.r2-timer-dock {
+  position: absolute;
+  top: calc(-1.35 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(1.0 * var(--u));
+  padding: calc(0.32 * var(--u)) calc(1.4 * var(--u));
+  border-radius: 999px;
+  background: linear-gradient(180deg, #132746 0%, #09152a 100%);
+  border: calc(0.13 * var(--u)) solid #e2be5d;
+  box-shadow: 0 calc(0.25 * var(--u)) calc(1.0 * var(--u)) rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, visibility 0.25s ease;
+}
+
+.r2-timer-dock.is-shown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.r2-timer-track {
+  width: calc(22 * var(--u));
+  height: calc(0.68 * var(--u));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.r2-timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b8891e 0%, #f4d87c 65%, #fff5c8 100%);
+  box-shadow: 0 0 calc(0.7 * var(--u)) rgba(244, 216, 124, 0.75);
+  transition: width 0.18s linear, background 0.25s ease;
+}
+
+.r2-timer-value {
+  min-width: calc(4.4 * var(--u));
+  text-align: right;
+  font-family: var(--font-ui);
+  font-size: calc(1.32 * var(--u));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fce79a;
+  letter-spacing: 0.03em;
+}
+
+/* Final 3 Seconds Warning State (<= 3s) */
+.r2-timer-dock.is-urgent {
+  border-color: #f87171;
+  box-shadow: 0 0 calc(1.4 * var(--u)) rgba(239, 68, 68, 0.85);
+  animation: r2UrgentPulse 0.65s ease-in-out infinite;
+}
+
+.r2-timer-dock.is-urgent .r2-timer-fill {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 55%, #fde047 100%);
+  box-shadow: 0 0 calc(0.85 * var(--u)) rgba(239, 68, 68, 0.9);
+}
+
+.r2-timer-dock.is-urgent .r2-timer-value {
+  color: #fecaca;
+}
+
+.r2-timer-dock.is-expired {
+  border-color: #ef4444;
+  background: linear-gradient(180deg, #4c1118 0%, #2a0a10 100%);
+}
+
+.r2-timer-dock.is-expired .r2-timer-value {
+  color: #fca5a5;
+}
+
+@keyframes r2UrgentPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.04); }
+}
+
+.r2-question-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(1.42 * var(--u));
+  font-weight: 400;
+  line-height: 1.52;
+  color: #faf6eb;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.82);
+}
+
+.r2-question-prefix {
+  font-weight: 700;
+  color: #f6dc84;
+  letter-spacing: 0.02em;
+}
+
+/* Victory Celebration Banner inside Bottom Zone (when "Mở từ khóa TÁI SINH" active) */
+.r2-victory-banner {
+  position: absolute;
+  inset: calc(0.6 * var(--u)) 0 0;
+  margin: auto;
+  width: calc(84 * var(--u));
+  height: calc(11.6 * var(--u));
+  padding: calc(1.1 * var(--u)) calc(3.6 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: calc(1.3 * var(--u));
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 228, 128, 0.28) 0%, rgba(16, 30, 56, 0.95) 68%),
+    linear-gradient(180deg, rgba(19, 36, 66, 0.96) 0%, rgba(8, 17, 34, 0.98) 100%);
+  border: calc(0.2 * var(--u)) solid #ffe58f;
+  box-shadow:
+    0 0 calc(2.8 * var(--u)) rgba(236, 190, 70, 0.65),
+    0 calc(0.6 * var(--u)) calc(2.4 * var(--u)) rgba(0, 0, 0, 0.85),
+    inset 0 0 calc(2 * var(--u)) rgba(244, 216, 124, 0.22);
+
+  opacity: 0;
+  transform: translateY(calc(1.6 * var(--u))) scale(0.95);
+  visibility: hidden;
+  transition: opacity 0.45s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+}
+
+.r2-victory-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+.r2-victory-eyebrow {
+  font-family: var(--font-ui);
+  font-size: calc(0.98 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f3e5ab;
+  margin-bottom: calc(0.25 * var(--u));
+}
+
+.r2-victory-keyword {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(3.55 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #fffbe6 0%, #f7da78 48%, #c9921d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 calc(0.2 * var(--u)) calc(0.75 * var(--u)) rgba(212, 175, 55, 0.55));
+}
+
+.r2-victory-sub {
+  margin: calc(0.25 * var(--u)) 0 0;
+  font-family: var(--font-display);
+  font-size: calc(1.22 * var(--u));
+  font-style: italic;
+  color: #e6eefb;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONTROL CONSOLE VIEW (MC / TECHNICAL OPERATOR PANEL)
+   -------------------------------------------------------------------------- */
+
+.r2-ctrl-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.r2-ctrl-header-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 1020px) {
+  .r2-ctrl-header-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.r2-card {
+  background-color: #131f35;
+  border: 1px solid #263858;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.r2-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.r2-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6dc84;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.r2-source-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: #0e182a;
+  border: 1px solid #334b72;
+  color: #93c5fd;
+}
+
+/* Global Action Toolbar */
+.r2-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.r2-shortcuts-bar {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #0d1628;
+  border: 1px solid #223250;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.r2-shortcuts-bar kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background-color: #1e2d48;
+  border: 1px solid #475f87;
+  color: #f8e5a0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Master 15s Timer Panel */
+.r2-timer-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.r2-timer-display-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.r2-timer-big {
+  min-width: 96px;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: #0a1222;
+  border: 1.5px solid #d4af37;
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #f6dc84;
+  line-height: 1.2;
+}
+
+.r2-timer-big.is-urgent {
+  border-color: #f87171;
+  background-color: #3b0d14;
+  color: #fecaca;
+}
+
+.r2-timer-big.is-expired {
+  border-color: #ef4444;
+  background-color: #5c101b;
+  color: #ffffff;
+  font-size: 18px;
+  padding: 13px 10px;
+}
+
+.r2-timer-meta {
+  flex: 1;
+}
+
+.r2-timer-progress-wrap {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #0b1324;
+  border: 1px solid #2b3f63;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.r2-timer-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #b8891e, #f4d87c);
+  transition: width 0.12s linear;
+}
+
+.r2-timer-progress-bar.is-urgent {
+  background: linear-gradient(90deg, #dc2626, #fb923c);
+}
+
+.r2-timer-status-text {
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.r2-timer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Active Question Preview Strip for MC */
+.r2-active-preview {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #162642 0%, #101d34 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.r2-active-preview-text {
+  flex: 1;
+  min-width: 280px;
+  font-size: 14px;
+  color: #f1f5f9;
+}
+
+.r2-active-preview-text strong {
+  color: #f6dc84;
+}
+
+.r2-active-answer-pill {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background-color: rgba(212, 175, 55, 0.16);
+  border: 1px solid #d4af37;
+  color: #fde68a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* 7-Row Control List Table */
+.r2-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.r2-row-item {
+  display: grid;
+  grid-template-columns: 54px minmax(220px, 1.9fr) 175px 110px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background-color: #131f35;
+  border: 1px solid #253756;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (max-width: 1100px) {
+  .r2-row-item {
+    grid-template-columns: 48px 1fr;
+    gap: 8px 12px;
+  }
+}
+
+.r2-row-item.is-asking {
+  background-color: #192b4a;
+  border-color: #f4d87c;
+  box-shadow: 0 0 0 1px rgba(244, 216, 124, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.r2-row-item.is-revealed {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.r2-ctrl-badge {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #24385c 0%, #122038 100%);
+  border: 1.5px solid #c99d3b;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #f8e5a0;
+}
+
+.r2-row-item.is-asking .r2-ctrl-badge {
+  background: linear-gradient(145deg, #ebd075 0%, #b5891e 100%);
+  color: #081324;
+  border-color: #fff3c4;
+}
+
+.r2-ctrl-qcol {
+  min-width: 0;
+}
+
+.r2-ctrl-qmeta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-bottom: 2px;
+}
+
+.r2-ctrl-qsummary {
+  font-size: 13.5px;
+  color: #e2e8f0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.r2-ctrl-answer {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background-color: #0b1426;
+  border: 1px solid #2b3f63;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.r2-ctrl-answer .r2-key-char {
+  display: inline-block;
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-color: #d4af37;
+  color: #081324;
+  font-weight: 900;
+}
+
+.r2-status-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.r2-status-hidden {
+  background-color: #1e293b;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+}
+
+.r2-status-asking {
+  background-color: rgba(245, 158, 11, 0.18);
+  border: 1px solid #fbbf24;
+  color: #fde68a;
+}
+
+.r2-status-revealed {
+  background-color: rgba(16, 185, 129, 0.18);
+  border: 1px solid #34d399;
+  color: #6ee7b7;
+}
+
+.r2-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.r2-row-actions .ctrl-btn {
+  padding: 6px 10px;
+  font-size: 12.5px;
+}

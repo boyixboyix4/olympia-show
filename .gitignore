@@ -1,0 +1,11 @@
+# Reference mockup folder (~22MB PNGs, excluded per user choice)
+ô chữ phục hưng/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies / logs
+node_modules/
+*.log

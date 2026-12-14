@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Olympia Show — Màn hình Trình chiếu (16:9)</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/round1.css" />
+  <link rel="stylesheet" href="css/round2.css" />
+  <link rel="stylesheet" href="css/round3.css" />
+</head>
+<body class="stage-body">
+  <div id="stage-viewport">
+    <main id="stage-canvas" aria-label="Màn hình trình chiếu Olympia">
+      <!-- Scene: Standby -->
+      <section id="scene-standby" class="stage-scene" data-scene="standby" aria-hidden="true">
+        <div class="standby-backdrop" aria-hidden="true"></div>
+        <div class="standby-rings" aria-hidden="true">
+          <div class="standby-ring standby-ring-1"></div>
+          <div class="standby-ring standby-ring-2"></div>
+          <div class="standby-ring standby-ring-3"></div>
+        </div>
+        <div class="standby-content">
+          <div class="standby-ornament">✦ ❖ ✦</div>
+          <p class="standby-eyebrow">CHƯƠNG TRÌNH TRÌNH CHIẾU TƯƠNG TÁC</p>
+          <h1 class="standby-title">ĐƯỜNG LÊN ĐỈNH OLYMPIA</h1>
+          <div class="standby-divider"><span></span><i>❖</i><span></span></div>
+          <p class="standby-subtitle">Hành Trình Khám Phá Thời Kì Phục Hưng</p>
+        </div>
+      </section>
+
+      <!-- Scene: Round 1 (Placeholder for Stage 3) -->
+      <section id="scene-round1" class="stage-scene" data-scene="round1" aria-hidden="true"></section>
+
+      <!-- Scene: Round 2 (Ô chữ Phục Hưng) -->
+      <section id="scene-round2" class="stage-scene" data-scene="round2" aria-hidden="true"></section>
+
+      <!-- Scene: Round 3 (Placeholder for Stage 4) -->
+      <section id="scene-round3" class="stage-scene" data-scene="round3" aria-hidden="true"></section>
+    </main>
+  </div>
+
+  <!-- One-time Pre-show Audio & Fullscreen Unlock Overlay -->
+  <div id="stage-unlock-overlay" class="stage-unlock-overlay" role="button" tabindex="0" aria-label="Click vào sân khấu để bật âm thanh">
+    <div class="unlock-card">
+      <div class="unlock-emblem" aria-hidden="true">❖</div>
+      <p class="unlock-title">Click vào sân khấu để bật âm thanh</p>
+      <p class="unlock-sub">Nhấn 1 lần trước giờ chiếu để mở khóa Web Audio &amp; vào Toàn màn hình (F11)</p>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/round2-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/round1.js"></script>
+  <script src="js/round2.js"></script>
+  <script src="js/round3.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.OlympiaCore) {
+        window.OlympiaCore.initStage();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Olympia Show — Bảng Điều Khiển MC / Kỹ Thuật</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/core.css" />
+  <link rel="stylesheet" href="css/round1.css" />
+  <link rel="stylesheet" href="css/round2.css" />
+  <link rel="stylesheet" href="css/round3.css" />
+</head>
+<body class="control-body">
+  <header class="control-topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="brand-diamond" aria-hidden="true">❖</span>
+      <div>
+        <div class="brand-title">OLYMPIA CONTROL</div>
+        <div class="brand-sub">Kênh đồng bộ: <code>olympia_show_channel</code></div>
+      </div>
+    </div>
+
+    <nav class="scene-nav" aria-label="Chuyển cảnh trình chiếu">
+      <button type="button" class="scene-tab" data-scene-btn="standby">Màn hình Chờ</button>
+      <button type="button" class="scene-tab" data-scene-btn="round1">Phần 1</button>
+      <button type="button" class="scene-tab" data-scene-btn="round2">Phần 2: Ô chữ Phục Hưng</button>
+      <button type="button" class="scene-tab" data-scene-btn="round3">Phần 3</button>
+    </nav>
+
+    <div class="topbar-utilities">
+      <div id="ctrl-stage-status" class="status-pill status-waiting" title="Trạng thái kết nối với màn hình trình chiếu stage.html">
+        <span class="status-dot"></span>
+        <span class="status-text">Chờ Stage</span>
+      </div>
+      <button type="button" id="ctrl-open-stage-btn" class="util-btn" title="Mở màn hình trình chiếu ở cửa sổ mới">
+        Mở Stage ↗
+      </button>
+      <button type="button" id="ctrl-mute-btn" class="util-btn util-btn-sound" title="Bật hoặc tắt toàn bộ âm thanh trên Stage">
+        🔊 Âm thanh: BẬT
+      </button>
+      <button type="button" id="ctrl-test-sfx-btn" class="util-btn" title="Phát thử một tiếng chuông ngắn trên Stage">
+        Test loa
+      </button>
+    </div>
+  </header>
+
+  <main id="control-main" class="control-main">
+    <!-- Control Panel: Standby -->
+    <section id="ctrl-standby" class="control-scene" data-scene="standby" hidden>
+      <div class="standby-control-card">
+        <div class="standby-control-badge">MÀN HÌNH CHỜ CHƯƠNG TRÌNH</div>
+        <h2>Đang trình chiếu Màn hình Chờ (Standby)</h2>
+        <p>Màn hình khán giả (<code>stage.html</code>) hiện đang hiển thị nền chờ sang trọng. Bấm chọn <strong>Phần 1</strong>, <strong>Phần 2: Ô chữ Phục Hưng</strong> hoặc <strong>Phần 3</strong> trên thanh điều hướng phía trên để chuyển cảnh tức thì mà không cần đổi tab.</p>
+        <div class="standby-quick-actions">
+          <button type="button" class="ctrl-btn ctrl-btn-gold" data-jump-scene="round2">
+            Chuyển ngay sang Phần 2: Ô chữ Phục Hưng →
+          </button>
+        </div>
+        <div class="standby-checklist">
+          <h3>Checklist trước giờ chiếu (Extend Display)</h3>
+          <ul>
+            <li>Kéo cửa sổ <code>stage.html</code> sang màn hình máy chiếu và nhấn <code>F11</code>.</li>
+            <li>Click 1 lần lên lớp phủ <em>"Click vào sân khấu để bật âm thanh"</em> trên máy chiếu.</li>
+            <li>Bấm nút <strong>Test loa</strong> ở góc phải trên để xác nhận hệ thống âm thanh hội trường.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Panel: Round 1 (Placeholder) -->
+    <section id="ctrl-round1" class="control-scene" data-scene="round1" hidden></section>
+
+    <!-- Control Panel: Round 2 (Ô chữ Phục Hưng) -->
+    <section id="ctrl-round2" class="control-scene" data-scene="round2" hidden></section>
+
+    <!-- Control Panel: Round 3 (Placeholder) -->
+    <section id="ctrl-round3" class="control-scene" data-scene="round3" hidden></section>
+  </main>
+
+  <div id="ctrl-toast" class="ctrl-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/round2-data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/round1.js"></script>
+  <script src="js/round2.js"></script>
+  <script src="js/round3.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.OlympiaCore) {
+        window.OlympiaCore.initControl();
+      }
+    });
+  </script>
+</body>
+</html>
