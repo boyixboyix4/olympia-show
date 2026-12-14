@@ -38,13 +38,20 @@
     flipAudioTimers = [];
   }
 
+  function normalizeGridText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'D')
+      .replace(/\s+/g, '')
+      .toUpperCase();
+  }
+
   function prepareRound2Geometry() {
     if (!data || !data.round2 || !Array.isArray(data.round2.rows)) return;
-    var kwNoSpace = String(data.round2.verticalKeyword || 'TÁI SINH').normalize('NFC').replace(/\s+/g, '');
-    var kwChars = Array.from(kwNoSpace);
 
     var rawRows = data.round2.rows.map(function (r) {
-      var clean = String(r.answerNoSpace || '').normalize('NFC').replace(/\s+/g, '');
+      var clean = normalizeGridText(r.answerNoSpace || r.answer || '');
       return {
         id: Number(r.id),
         letterCount: Number(r.letterCount || Array.from(clean).length),
@@ -59,13 +66,12 @@
     rawRows.forEach(function (r) { if (r.keyIndex > maxLeft) maxLeft = r.keyIndex; });
 
     var totalCols = 0;
-    r2Rows = rawRows.map(function (r, idx) {
+    r2Rows = rawRows.map(function (r) {
       var leftOffset = maxLeft - r.keyIndex;
       var rightEdge = leftOffset + r.chars.length;
       if (rightEdge > totalCols) totalCols = rightEdge;
       return Object.assign({}, r, {
-        leftOffset: leftOffset,
-        keywordChar: kwChars[idx] || r.chars[r.keyIndex] || ''
+        leftOffset: leftOffset
       });
     });
     r2TotalCols = totalCols;
@@ -316,11 +322,9 @@
         var shouldFlip = rowSolved || (r2.keywordRevealed && isKey);
         var wasFlipped = prevR2 ? (rowWasSolved || (prevR2.keywordRevealed && isKey)) : false;
 
-        // Normalize Row 2 'Ả' -> 'Á' strictly when keywordRevealed === true
         var letterEl = tile.querySelector('.r2-tile-letter');
-        if (letterEl) {
-          var displayChar = (isKey && r2.keywordRevealed) ? row.keywordChar : ch;
-          if (letterEl.textContent !== displayChar) letterEl.textContent = displayChar;
+        if (letterEl && letterEl.textContent !== ch) {
+          letterEl.textContent = ch;
         }
 
         tile.classList.toggle('is-row-active', rowActive);
