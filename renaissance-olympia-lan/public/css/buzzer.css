@@ -481,3 +481,31 @@ body {
   color: #64748b;
   padding-bottom: 2px;
 }
+
+/* Compact embedded mode for /split simulator panes */
+@media (max-height: 540px) {
+  .play-screen { padding: 6px; gap: 6px; }
+  .play-header { padding: 6px 8px; border-radius: 10px; gap: 6px; }
+  .play-team-name { font-size: 13.5px; }
+  .conn-mini { font-size: 10px; padding: 1px 6px; }
+  .play-round-tag, .play-timer-pill { font-size: 10.5px; }
+  .play-score-box { padding: 2px 7px; }
+  .play-score-box strong { font-size: 15px; }
+  .switch-team-btn { display: none; }
+  .buzzer-arena { gap: 6px; }
+  .buzzer-main-btn { min-height: 110px; padding: 10px 8px; gap: 4px; border-radius: 14px; }
+  .bz-icon { font-size: 26px; }
+  .bz-title { font-size: 13.5px; }
+  .bz-sub { font-size: 11px; }
+  .buzzer-keyword-btn { padding: 8px 8px; border-radius: 10px; }
+  .kw-title { font-size: 12.5px; }
+  .kw-sub { font-size: 10px; }
+  .play-footer { display: none; }
+}
+
+@media (max-width: 240px) {
+  .play-header { flex-wrap: wrap; }
+  .play-team-meta { width: 100%; }
+  .play-right-meta { width: 100%; justify-content: space-between; }
+  .conn-mini { font-size: 9px; padding: 1px 5px; }
+}

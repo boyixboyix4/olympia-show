@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Mô phỏng 2 Cửa Sổ (Control | Stage 16:9) — Renaissance Olympia LAN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #060b16;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    .split-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .split-bar {
+      flex: 0 0 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: #0c1526;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 12.5px;
+    }
+
+    .split-title {
+      font-weight: 800;
+      color: #f6dc84;
+      letter-spacing: 0.04em;
+    }
+
+    .split-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .split-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #3c5173;
+      background: #1a2944;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .split-btn:hover { border-color: #d4af37; background: #23375a; }
+    .split-btn.is-active { background: #d4af37; color: #081324; border-color: #fff2be; }
+
+    .split-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid #263a5c;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1220;
+    }
+
+    .pane-head {
+      flex: 0 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      background: #121e36;
+      border-bottom: 1px solid #243656;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+    }
+
+    .pane-head span strong { color: #f6dc84; }
+
+    .pane-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #081324;
+    }
+
+    .right-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      gap: 8px;
+    }
+
+    .stage-box {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #050a14;
+    }
+
+    .stage-aspect {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 55vh;
+    }
+
+    .stage-aspect iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .buzzers-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #263a5c;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1220;
+    }
+
+    .buzzers-box[hidden] { display: none !important; }
+
+    .buzzers-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: #070e1c;
+    }
+
+    .buzzers-grid iframe {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #253959;
+      border-radius: 8px;
+      background: #071122;
+    }
+
+    .right-pane.pure-stage .stage-box {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .right-pane.pure-stage .stage-aspect {
+      max-height: calc(100vh - 96px);
+      margin: auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="split-shell">
+    <header class="split-bar">
+      <div class="split-title">❖ CHẾ ĐỘ CHIA 2 CỬA SỔ MÔ PHỎNG: CONTROL (TRÁI) | STAGE 16:9 (PHẢI)</div>
+      <div class="split-actions">
+        <button type="button" id="toggle-buzzers-btn" class="split-btn is-active">Hiện 4 Tay Bấm Đội 1–4</button>
+        <button type="button" id="reload-all-btn" class="split-btn">Tải lại cả 2 cửa sổ</button>
+      </div>
+    </header>
+
+    <div class="split-grid">
+      <section class="pane">
+        <div class="pane-head">
+          <span><strong>CỬA SỔ 1:</strong> BÀN ĐẠO DIỄN MC (<code>/control</code>)</span>
+          <span>Điều khiển, Chấm điểm, QR, Phím tắt</span>
+        </div>
+        <iframe id="frame-control" class="pane-frame" src="/control" title="Bàn Đạo Diễn MC"></iframe>
+      </section>
+
+      <section class="right-pane" id="right-pane">
+        <div class="stage-box">
+          <div class="pane-head">
+            <span><strong>CỬA SỔ 2:</strong> MÀN HÌNH SÂN KHẤU KHÁN GIẢ 16:9 (<code>/stage</code>)</span>
+            <span>Hiển thị trực tiếp trên Máy chiếu</span>
+          </div>
+          <div class="stage-aspect">
+            <iframe id="frame-stage" src="/stage" title="Màn hình Sân khấu 16:9"></iframe>
+          </div>
+        </div>
+
+        <div class="buzzers-box" id="buzzers-box">
+          <div class="pane-head">
+            <span><strong>MÔ PHỎNG 4 ĐIỆN THOẠI CÒI BÁO:</strong> Đội 1 • Đội 2 • Đội 3 • Đội 4</span>
+            <span>Bấm trực tiếp để test tranh còi mili-giây</span>
+          </div>
+          <div class="buzzers-grid">
+            <iframe id="frame-bz-1" src="/buzzer?team=1" title="Tay bấm Đội 1"></iframe>
+            <iframe id="frame-bz-2" src="/buzzer?team=2" title="Tay bấm Đội 2"></iframe>
+            <iframe id="frame-bz-3" src="/buzzer?team=3" title="Tay bấm Đội 3"></iframe>
+            <iframe id="frame-bz-4" src="/buzzer?team=4" title="Tay bấm Đội 4"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-buzzers-btn');
+      var buzzersBox = document.getElementById('buzzers-box');
+      var rightPane = document.getElementById('right-pane');
+      var reloadBtn = document.getElementById('reload-all-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        var hide = !buzzersBox.hidden;
+        buzzersBox.hidden = hide;
+        rightPane.classList.toggle('pure-stage', hide);
+        toggleBtn.classList.toggle('is-active', !hide);
+        toggleBtn.textContent = hide ? 'Hiện 4 Tay Bấm Đội 1–4' : 'Ẩn Tay Bấm (Chỉ 2 cửa sổ)';
+      });
+
+      reloadBtn.addEventListener('click', function () {
+        ['frame-control', 'frame-stage', 'frame-bz-1', 'frame-bz-2', 'frame-bz-3', 'frame-bz-4'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.src = el.src;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

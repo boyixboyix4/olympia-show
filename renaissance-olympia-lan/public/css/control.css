@@ -396,7 +396,19 @@ body.control-body {
   background: var(--bg-card);
   border: 1px solid #263959;
 }
-@media (max-width: 1180px) { .r2-row-item { grid-template-columns: 44px 1fr; } }
+@media (max-width: 1180px) {
+  .r2-row-item {
+    grid-template-columns: 44px 1fr;
+    align-items: start;
+  }
+  .r2-ctrl-answer,
+  .r2-row-item [data-ctrl-status],
+  .r2-row-actions {
+    grid-column: 2;
+    justify-self: start;
+    justify-content: flex-start;
+  }
+}
 .r2-row-item.is-asking { background: #192b4a; border-color: var(--gold-bright); }
 .r2-row-item.is-revealed { border-color: rgba(16, 185, 129, 0.55); }
 .r2-row-item.is-wrong { border-color: rgba(248, 113, 113, 0.55); background: #1e1929; }

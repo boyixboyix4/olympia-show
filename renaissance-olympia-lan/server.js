@@ -16,7 +16,7 @@ const QRCode = require('qrcode');
 
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const STATE_FILE = path.join(__dirname, 'state.json');
+const STATE_FILE = process.env.STATE_FILE ? path.resolve(process.env.STATE_FILE) : path.join(__dirname, 'state.json');
 const DURATION_MS = 15000;
 const MAX_UNDO = 10;
 
@@ -340,6 +340,7 @@ app.get('/', (_req, res) => res.redirect('/control'));
 app.get('/stage', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'stage.html')));
 app.get('/control', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'control.html')));
 app.get('/buzzer', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'buzzer.html')));
+app.get('/split', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'split.html')));
 
 app.get('/api/network', async (_req, res) => {
   try {

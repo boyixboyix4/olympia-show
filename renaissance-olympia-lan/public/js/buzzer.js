@@ -21,7 +21,20 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getQueryTeamId() {
+    try {
+      var params = new URLSearchParams(global.location.search);
+      var num = Number(params.get('team'));
+      return num >= 1 && num <= 4 ? num : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  var fixedQueryTeamId = getQueryTeamId();
+
   function loadSavedTeamId() {
+    if (fixedQueryTeamId !== null) return fixedQueryTeamId;
     try {
       var raw = global.localStorage.getItem(STORAGE_TEAM_KEY);
       var num = Number(raw);
@@ -32,6 +45,7 @@
   }
 
   function saveTeamId(id) {
+    if (fixedQueryTeamId !== null) return;
     try {
       if (id === null) global.localStorage.removeItem(STORAGE_TEAM_KEY);
       else global.localStorage.setItem(STORAGE_TEAM_KEY, String(id));

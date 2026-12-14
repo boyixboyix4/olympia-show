@@ -25,6 +25,7 @@ Trong kho mã nguồn này có **3 phiên bản web** (xếp theo thứ tự khu
    - Trình duyệt trên laptop sẽ tự mở 2 tab:
      - `http://127.0.0.1:3000/control` *(Giữ trên màn hình Laptop của MC)*
      - `http://127.0.0.1:3000/stage` *(Kéo sang màn hình Máy chiếu ở chế độ Extend)*
+   - *(Mẹo chạy thử / tập duyệt trên 1 màn hình)*: Mở `http://127.0.0.1:3000/split` để xem song song **Control (trái) | Stage 16:9 (phải) | 4 Tay bấm giả lập** trong cùng 1 cửa sổ!
 
 ---
 
