@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Thời kì Phục Hưng &amp; Leonardo da Vinci — Bảng Điều Khiển MC</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/control.css" />
+</head>
+<body class="control-body">
+  <!-- Fixed Top Navigation Bar -->
+  <header class="control-topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="brand-crest" aria-hidden="true">❖</span>
+      <div>
+        <div class="brand-title">RENAISSANCE OLYMPIA</div>
+        <div class="brand-sub">Kênh: <code>renaissance_olympia_channel</code></div>
+      </div>
+    </div>
+
+    <nav class="scene-nav" aria-label="Chuyển vòng trình chiếu">
+      <button type="button" class="scene-tab" data-scene-btn="standby">Màn hình Chờ</button>
+      <button type="button" class="scene-tab" data-scene-btn="round1">Phần 1: Trắc Nghiệm (20 câu)</button>
+      <button type="button" class="scene-tab" data-scene-btn="round2">Phần 2: Ô Chữ TÁI SINH</button>
+    </nav>
+
+    <div class="topbar-utilities">
+      <div id="ctrl-stage-status" class="status-pill status-waiting" title="Trạng thái kết nối tới stage.html">
+        <span class="status-dot"></span>
+        <span class="status-text">Chờ Stage</span>
+      </div>
+      <button type="button" id="ctrl-open-stage-btn" class="util-btn">Mở Stage ↗</button>
+      <button type="button" id="ctrl-mute-btn" class="util-btn util-btn-sound">🔊 Âm thanh: BẬT</button>
+      <button type="button" id="ctrl-test-sfx-btn" class="util-btn">Test loa</button>
+    </div>
+  </header>
+
+  <!-- Team & Score Quick Bar (Always accessible across rounds) -->
+  <section class="score-strip" aria-label="Quản lý tên đội và điểm số">
+    <div class="score-strip-inner">
+      <div class="score-field">
+        <label for="ctrl-team-name">Tên đội / Nhóm trình bày:</label>
+        <input id="ctrl-team-name" type="text" class="opaque-input team-name-input" placeholder="Nhập tên đội (vd: Đội Phục Hưng)" autocomplete="off" />
+      </div>
+
+      <div class="score-field">
+        <label for="ctrl-score-input">Điểm số:</label>
+        <div class="score-stepper">
+          <button type="button" class="ctrl-btn ctrl-btn-sm" id="ctrl-score-minus">-10</button>
+          <input id="ctrl-score-input" type="text" inputmode="numeric" class="opaque-input score-num-input" aria-label="Điểm số hiện tại" autocomplete="off" />
+          <button type="button" class="ctrl-btn ctrl-btn-sm ctrl-btn-success" id="ctrl-score-plus">+10</button>
+        </div>
+      </div>
+
+      <label class="auto-score-toggle">
+        <input type="checkbox" id="ctrl-auto-score" checked />
+        <span>Tự cộng +10đ khi chốt đúng (Phần 1)</span>
+      </label>
+
+      <div class="score-summary-mini" id="ctrl-mini-progress">Phần 1: 0/20 đã chốt • Phần 2: 0/7 đã mở</div>
+    </div>
+  </section>
+
+  <main class="control-main">
+    <!-- ================================================================
+         CONTROL PANEL 0: STANDBY
+         ================================================================ -->
+    <section id="ctrl-standby" class="control-scene" data-scene="standby" hidden>
+      <div class="standby-panel">
+        <div class="panel-badge">MÀN HÌNH CHỜ CHƯƠNG TRÌNH</div>
+        <h1>Thời kì Phục Hưng &amp; Leonardo da Vinci</h1>
+        <p>Màn hình khán giả (<code>stage.html</code>) đang ở trạng thái chờ sạch đẹp. Chọn vòng thi bên dưới hoặc trên thanh điều hướng cố định để chuyển cảnh mượt mà.</p>
+
+        <div class="standby-cta-row">
+          <button type="button" class="ctrl-btn ctrl-btn-gold" data-jump-scene="round1">
+            Bắt đầu Phần 1: 20 Câu Trắc Nghiệm →
+          </button>
+          <button type="button" class="ctrl-btn ctrl-btn-primary" data-jump-scene="round2">
+            Chuyển thẳng Phần 2: Ô Chữ TÁI SINH →
+          </button>
+        </div>
+
+        <div class="checklist-box">
+          <h2>Checklist vận hành 2 màn hình (Chế độ Extend)</h2>
+          <ul>
+            <li>Kéo cửa sổ <code>stage.html</code> sang màn hình máy chiếu và nhấn <code>F11</code> (chạy mượt cả <code>file://</code> lẫn <code>START-SERVER.bat</code>).</li>
+            <li>Click 1 lần lên lớp phủ <em>"Click vào màn hình sân khấu để bật âm thanh"</em> trên máy chiếu để mở khóa Web Audio API.</li>
+            <li>Phím tắt tự động vô hiệu hóa khi bạn đang gõ trong ô <strong>Tên đội</strong> hoặc <strong>Điểm số</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTROL PANEL 1: PART 1 — 20 CÂU TRẮC NGHIỆM (3 CHẶNG)
+         ================================================================ -->
+    <section id="ctrl-round1" class="control-scene" data-scene="round1" hidden>
+      <div class="r1-ctrl-layout">
+        <!-- Top Row: Question Navigator (1..20) + Master 15s Timer -->
+        <div class="r1-top-grid">
+          <section class="panel-card">
+            <div class="card-head">
+              <h2>Chọn nhanh Câu hỏi (1 – 20)</h2>
+              <div class="nav-arrows">
+                <button type="button" class="ctrl-btn ctrl-btn-sm" id="r1-btn-prev">← Câu trước</button>
+                <button type="button" class="ctrl-btn ctrl-btn-sm" id="r1-btn-next">Câu sau →</button>
+              </div>
+            </div>
+            <div class="r1-qgrid" id="r1-ctrl-qgrid"></div>
+            <div class="r1-qgrid-legend">
+              <span><i class="dot dot-idle"></i> Chưa chốt</span>
+              <span><i class="dot dot-active"></i> Đang chọn</span>
+              <span><i class="dot dot-correct"></i> Đội đúng</span>
+              <span><i class="dot dot-wrong"></i> Đội sai / Chỉ mở đáp án</span>
+            </div>
+          </section>
+
+          <section class="panel-card timer-card">
+            <div class="card-head">
+              <h2>Đồng hồ 15 giây (Phần 1)</h2>
+              <span class="pill-tag" id="r1-timer-status-badge">Sẵn sàng</span>
+            </div>
+            <div class="timer-readout-row">
+              <div class="timer-big" id="r1-ctrl-timer-big">15s</div>
+              <div class="timer-bar-col">
+                <div class="timer-track"><div class="timer-bar" id="r1-ctrl-timer-bar"></div></div>
+                <div class="timer-note" id="r1-ctrl-timer-note">Bấm Bắt đầu hoặc phím T để chạy đếm ngược 15 giây.</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn ctrl-btn-gold" id="r1-btn-timer-toggle">▶ Bắt đầu 15s (T)</button>
+              <button type="button" class="ctrl-btn" id="r1-btn-timer-pause">⏸ Tạm dừng</button>
+              <button type="button" class="ctrl-btn" id="r1-btn-timer-reset">↺ Reset 15s</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Middle: MC Teleprompter + Primary Stage Controls -->
+        <div class="r1-main-grid">
+          <!-- Left: Question Preview + Bold Correct Answer + Explanation for MC -->
+          <section class="panel-card r1-teleprompter">
+            <div class="card-head">
+              <h2 id="r1-mc-stage-label">Chặng 1 • Câu 1 / 20</h2>
+              <span class="pill-tag pill-gold" id="r1-mc-visibility-tag">Đang hiển thị trên Stage</span>
+            </div>
+            <p class="r1-mc-question" id="r1-mc-question-text"></p>
+            <div class="r1-mc-options" id="r1-mc-options-list"></div>
+            <div class="r1-mc-explanation-box">
+              <div class="r1-mc-exp-title">DẪN GIẢI CHO MC ĐỌC:</div>
+              <p id="r1-mc-explanation-text"></p>
+            </div>
+          </section>
+
+          <!-- Right: Live Presentation Actions -->
+          <section class="panel-card r1-actions-card">
+            <div class="card-head">
+              <h2>Điều khiển Trình chiếu Phần 1</h2>
+            </div>
+
+            <div class="action-group">
+              <div class="action-label">1. Hiển thị câu hỏi lên Stage</div>
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn ctrl-btn-primary" id="r1-btn-show-q">Hiện câu hỏi</button>
+                <button type="button" class="ctrl-btn" id="r1-btn-hide-q">Ẩn về màn chờ câu</button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="action-label">2. Đánh dấu phương án đội chọn (Phím A–D hoặc 1–4)</div>
+              <div class="pick-row">
+                <button type="button" class="ctrl-btn pick-btn" data-pick-opt="0">A</button>
+                <button type="button" class="ctrl-btn pick-btn" data-pick-opt="1">B</button>
+                <button type="button" class="ctrl-btn pick-btn" data-pick-opt="2">C</button>
+                <button type="button" class="ctrl-btn pick-btn" data-pick-opt="3">D</button>
+                <button type="button" class="ctrl-btn ctrl-btn-sm" id="r1-btn-clear-pick">Bỏ chọn</button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="action-label">3. Chốt kết quả &amp; Dẫn giải</div>
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn ctrl-btn-success ctrl-btn-wide" id="r1-btn-reveal-answer">
+                  ★ Chốt đáp án đúng + Hiện dẫn giải (Space)
+                </button>
+              </div>
+            </div>
+
+            <div class="action-group">
+              <div class="action-label">4. Tổng kết &amp; Đặt lại Phần 1</div>
+              <div class="btn-row">
+                <button type="button" class="ctrl-btn ctrl-btn-gold" id="r1-btn-toggle-summary">
+                  📊 Hiện bảng tổng kết Phần 1
+                </button>
+                <button type="button" class="ctrl-btn ctrl-btn-danger" id="r1-btn-reset">
+                  Reset Phần 1
+                </button>
+              </div>
+            </div>
+
+            <div class="shortcuts-legend">
+              <strong>Phím tắt Phần 1:</strong>
+              <span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd> Chọn phương án đội</span>
+              <span><kbd>Space</kbd> Chốt đáp án</span>
+              <span><kbd>T</kbd> Đồng hồ 15s</span>
+              <span><kbd>←</kbd> <kbd>→</kbd> Chuyển câu</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         CONTROL PANEL 2: PART 2 — Ô CHỮ NGHỆ THUẬT (7 HÀNG -> TÁI SINH)
+         ================================================================ -->
+    <section id="ctrl-round2" class="control-scene" data-scene="round2" hidden>
+      <div class="r2-ctrl-layout">
+        <div class="r2-top-grid">
+          <!-- Global Toolbar -->
+          <section class="panel-card">
+            <div class="card-head">
+              <h2>Thanh công cụ Phần 2 • Từ khóa dọc: TÁI SINH</h2>
+              <span class="pill-tag pill-gold">Cột dọc số 6 (Ả → Á khi mở từ khóa)</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn" id="r2-btn-hide-q">Ẩn khung câu hỏi (H)</button>
+              <button type="button" class="ctrl-btn ctrl-btn-warn" id="r2-btn-pulse-col">✦ Nhấn mạnh cột dọc</button>
+              <button type="button" class="ctrl-btn ctrl-btn-gold" id="r2-btn-reveal-kw">★ Mở từ khóa TÁI SINH</button>
+              <button type="button" class="ctrl-btn ctrl-btn-success" id="r2-btn-reveal-all">Mở toàn bộ đáp án</button>
+              <button type="button" class="ctrl-btn ctrl-btn-danger" id="r2-btn-reset">Reset Phần 2</button>
+              <button type="button" class="ctrl-btn" id="r2-btn-mute-sync">🔊 Bật/Tắt âm thanh</button>
+            </div>
+            <div class="shortcuts-legend">
+              <strong>Phím tắt Phần 2:</strong>
+              <span><kbd>1</kbd>–<kbd>7</kbd> Chọn hàng</span>
+              <span><kbd>Space</kbd> Mở đáp án hàng đang chọn</span>
+              <span><kbd>T</kbd> Đồng hồ 15s</span>
+              <span><kbd>H</kbd> Ẩn khung câu hỏi</span>
+            </div>
+          </section>
+
+          <!-- Master 15s Countdown (Round 2) -->
+          <section class="panel-card timer-card">
+            <div class="card-head">
+              <h2>Đồng hồ 15 giây (Phần 2)</h2>
+              <span class="pill-tag" id="r2-timer-status-badge">Sẵn sàng</span>
+            </div>
+            <div class="timer-readout-row">
+              <div class="timer-big" id="r2-ctrl-timer-big">15s</div>
+              <div class="timer-bar-col">
+                <div class="timer-track"><div class="timer-bar" id="r2-ctrl-timer-bar"></div></div>
+                <div class="timer-note" id="r2-ctrl-timer-note">Bấm Bắt đầu hoặc phím T để chạy đếm ngược 15 giây.</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="ctrl-btn ctrl-btn-gold" id="r2-btn-timer-toggle">▶ Bắt đầu 15s (T)</button>
+              <button type="button" class="ctrl-btn" id="r2-btn-timer-pause">⏸ Tạm dừng</button>
+              <button type="button" class="ctrl-btn" id="r2-btn-timer-reset">↺ Reset 15s</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Active Stage Monitor Bar -->
+        <div class="r2-monitor-strip">
+          <div class="r2-monitor-text" id="r2-monitor-text">Trạng thái khởi đầu: Toàn bộ 7 hàng ngang đang ẩn; khung câu hỏi đang ẩn sạch đẹp.</div>
+          <div class="r2-monitor-pill" id="r2-monitor-pill">TỪ KHÓA: TÁI SINH</div>
+        </div>
+
+        <!-- 7 Horizontal Rows Table (4 Buttons per row) -->
+        <section class="r2-rows-list" id="r2-ctrl-rows-list"></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="ctrl-toast" class="ctrl-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/control.js"></script>
+</body>
+</html>

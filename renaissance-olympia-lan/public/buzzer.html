@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="dark" />
+  <title>Tay Bấm Còi Báo 4 Đội — Renaissance Olympia (/buzzer)</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/buzzer.css" />
+</head>
+<body class="buzzer-body">
+  <!-- STEP 1: TEAM SELECTION SCREEN -->
+  <main id="buzzer-select-screen" class="select-screen">
+    <div class="select-card">
+      <div class="select-crest">❖</div>
+      <p class="select-kicker">THỜI KÌ PHỤC HƯNG &amp; LEONARDO DA VINCI</p>
+      <h1 class="select-title">CHỌN ĐỘI THI CỦA BẠN</h1>
+      <p class="select-sub">Hệ thống hiển thị đội đang có thiết bị kết nối để tránh chọn trùng.</p>
+
+      <div id="buzzer-conn-select" class="conn-badge is-connecting">
+        <span class="conn-dot"></span>
+        <span class="conn-label">Đang kết nối máy chủ LAN...</span>
+      </div>
+
+      <div id="buzzer-team-grid" class="team-grid"></div>
+    </div>
+  </main>
+
+  <!-- STEP 2: MAIN BUZZER ARENA -->
+  <main id="buzzer-play-screen" class="play-screen" hidden>
+    <header class="play-header">
+      <div class="play-team-meta">
+        <div class="play-team-row">
+          <h1 id="bz-team-name" class="play-team-name">Đội 1</h1>
+          <span id="bz-conn-pill" class="conn-mini is-online">● Online</span>
+        </div>
+        <div class="play-round-row">
+          <span id="bz-round-label" class="play-round-tag">Màn hình chờ</span>
+          <span id="bz-timer-pill" class="play-timer-pill" hidden>15s</span>
+        </div>
+      </div>
+
+      <div class="play-right-meta">
+        <div class="play-score-box">
+          <span class="score-cap">ĐIỂM</span>
+          <strong id="bz-team-score">0</strong>
+        </div>
+        <button type="button" id="bz-switch-team-btn" class="switch-team-btn">Đổi đội</button>
+      </div>
+    </header>
+
+    <section class="buzzer-arena">
+      <button type="button" id="bz-main-btn" class="buzzer-main-btn state-waiting" aria-live="polite">
+        <span class="bz-ring" aria-hidden="true"></span>
+        <span id="bz-main-icon" class="bz-icon">🔒</span>
+        <span id="bz-main-title" class="bz-title">CHỜ MỞ CHUÔNG</span>
+        <span id="bz-main-sub" class="bz-sub">Chờ tín hiệu từ MC...</span>
+      </button>
+
+      <!-- Round 2 Secondary Gold Keyword Button -->
+      <div id="bz-keyword-wrap" class="keyword-btn-wrap" hidden>
+        <button type="button" id="bz-keyword-btn" class="buzzer-keyword-btn is-disabled">
+          <span class="kw-title">⚡ ĐOÁN TỪ KHÓA TÁI SINH</span>
+          <span id="bz-keyword-sub" class="kw-sub">Chờ MC bật quyền đoán từ khóa dọc</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="play-footer">
+      <span id="bz-wakelock-status">Chống tắt màn hình: Đang kích hoạt</span>
+    </footer>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/buzzer.js"></script>
+</body>
+</html>

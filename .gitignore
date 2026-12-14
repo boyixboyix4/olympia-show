@@ -1,5 +1,11 @@
-# Reference mockup folder (~22MB PNGs, excluded per user choice)
+# Reference mockup folders & large raw PDF (>100MB GitHub limit)
 ô chữ phục hưng/
+trắc nghiệm/
+Gameshow Phục Hưng – Câu 1.pdf
+
+# Runtime match state (auto-created on server)
+state.json
+renaissance-olympia-lan/state.json
 
 # OS & editor junk
 .DS_Store

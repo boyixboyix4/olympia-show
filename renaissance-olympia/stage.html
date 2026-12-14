@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Thời kì Phục Hưng &amp; Leonardo da Vinci — Màn hình Trình chiếu (Stage 16:9)</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/stage.css" />
+</head>
+<body class="stage-body">
+  <div id="stage-viewport">
+    <main id="stage-canvas" aria-label="Sân khấu trình chiếu Thời kì Phục Hưng và Leonardo da Vinci">
+
+      <!-- ================================================================
+           SCENE 0: STANDBY (MÀN HÌNH CHỜ)
+           ================================================================ -->
+      <section id="scene-standby" class="stage-scene" data-scene="standby" aria-hidden="true">
+        <div class="scene-bg scene-bg-standby" aria-hidden="true"></div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+        <div class="standby-orbit" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-1"></div>
+          <div class="orbit-ring orbit-ring-2"></div>
+          <div class="orbit-ring orbit-ring-3"></div>
+        </div>
+        <div class="standby-frame">
+          <div class="standby-crest">✦ ❖ ✦</div>
+          <p class="standby-kicker">GAMESHOW THUYẾT TRÌNH LỊCH SỬ • CHUẨN OLYMPIA</p>
+          <h1 class="standby-title">THỜI KÌ PHỤC HƯNG<br />&amp; LEONARDO DA VINCI</h1>
+          <div class="standby-rule"><span></span><i>❖</i><span></span></div>
+          <p class="standby-tagline">Hành Trình Khám Phá Trí Tuệ, Nghệ Thuật &amp; Tinh Thần Nhân Văn Ý</p>
+          <div class="standby-rounds">
+            <span class="standby-pill">Phần 1 • 20 Câu Trắc Nghiệm Tri Thức</span>
+            <span class="standby-pill">Phần 2 • Giải Mã Ô Chữ “TÁI SINH”</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 1: ROUND 1 — TRẮC NGHIỆM TRI THỨC (20 CÂU, 3 CHẶNG)
+           ================================================================ -->
+      <section id="scene-round1" class="stage-scene" data-scene="round1" aria-hidden="true">
+        <div class="scene-bg scene-bg-round1" aria-hidden="true"></div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+
+        <div class="r1-stage-inner">
+          <!-- Top Broadcast HUD -->
+          <header class="r1-hud">
+            <div class="r1-stage-badge" id="r1-stage-name">Chặng 1: Bối cảnh &amp; Cái nôi nước Ý</div>
+
+            <div class="r1-timer-dock" id="r1-timer-dock">
+              <div class="r1-timer-track">
+                <div class="r1-timer-fill" id="r1-timer-fill"></div>
+              </div>
+              <div class="r1-timer-value" id="r1-timer-value">15s</div>
+            </div>
+
+            <div class="r1-meta-group">
+              <div class="r1-counter-badge" id="r1-question-counter">Câu 1 / 20</div>
+              <div class="r1-score-badge" id="r1-team-score-badge">Điểm: 0</div>
+            </div>
+          </header>
+
+          <!-- Center Waiting Banner (shown when questionVisible === false) -->
+          <div class="r1-waiting-card" id="r1-waiting-card">
+            <div class="r1-waiting-ornament">❖</div>
+            <p class="r1-waiting-kicker">PHẦN 1 • TRẮC NGHIỆM TRI THỨC</p>
+            <h2 class="r1-waiting-stage" id="r1-waiting-stage">Chặng 1: Bối cảnh &amp; Cái nôi nước Ý</h2>
+            <p class="r1-waiting-num" id="r1-waiting-num">Chuẩn bị Câu 1 / 20</p>
+          </div>
+
+          <!-- Active Question + 2x2 Hexagonal Options -->
+          <div class="r1-quiz-content" id="r1-quiz-content">
+            <!-- Hero Hexagonal Question Plaque -->
+            <div class="r1-question-wrap">
+              <div class="r1-rail r1-rail-question" aria-hidden="true"></div>
+              <div class="r1-hex-outer r1-question-outer">
+                <div class="r1-hex-inner r1-question-inner">
+                  <div class="r1-ornament-top" aria-hidden="true">✦ ❖ ✦</div>
+                  <h2 class="r1-question-text" id="r1-question-text"></h2>
+                  <div class="r1-ornament-bottom" aria-hidden="true">❖</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2x2 Hexagonal Option Plaques -->
+            <div class="r1-options-stage">
+              <div class="r1-options-row">
+                <div class="r1-rail r1-rail-opt" aria-hidden="true"></div>
+                <div class="r1-option" data-opt-index="0">
+                  <div class="r1-hex-outer r1-opt-outer">
+                    <div class="r1-hex-inner r1-opt-inner">
+                      <span class="r1-opt-letter">A</span>
+                      <span class="r1-opt-text" data-opt-text="0"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="r1-option" data-opt-index="1">
+                  <div class="r1-hex-outer r1-opt-outer">
+                    <div class="r1-hex-inner r1-opt-inner">
+                      <span class="r1-opt-letter">B</span>
+                      <span class="r1-opt-text" data-opt-text="1"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="r1-options-row">
+                <div class="r1-rail r1-rail-opt" aria-hidden="true"></div>
+                <div class="r1-option" data-opt-index="2">
+                  <div class="r1-hex-outer r1-opt-outer">
+                    <div class="r1-hex-inner r1-opt-inner">
+                      <span class="r1-opt-letter">C</span>
+                      <span class="r1-opt-text" data-opt-text="2"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="r1-option" data-opt-index="3">
+                  <div class="r1-hex-outer r1-opt-outer">
+                    <div class="r1-hex-inner r1-opt-inner">
+                      <span class="r1-opt-letter">D</span>
+                      <span class="r1-opt-text" data-opt-text="3"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dignified Historical Explanation Footer -->
+            <div class="r1-explanation-slot">
+              <div class="r1-explanation-card" id="r1-explanation-card">
+                <div class="r1-exp-label">✦ DẪN GIẢI LỊCH SỬ</div>
+                <p class="r1-exp-text" id="r1-explanation-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 1 Summary Overlay -->
+          <div class="r1-summary-overlay" id="r1-summary-overlay" aria-hidden="true">
+            <div class="r1-summary-card">
+              <div class="r1-summary-crest">✦ ❖ ✦</div>
+              <p class="r1-summary-kicker">HOÀN THÀNH PHẦN 1 • TRẮC NGHIỆM TRI THỨC</p>
+              <h2 class="r1-summary-title" id="r1-summary-team-title">TỔNG KẾT PHẦN 1</h2>
+
+              <div class="r1-summary-stats">
+                <div class="r1-stat-box">
+                  <div class="r1-stat-num" id="r1-sum-correct">0 / 20</div>
+                  <div class="r1-stat-label">Số câu trả lời đúng</div>
+                </div>
+                <div class="r1-stat-box r1-stat-box-gold">
+                  <div class="r1-stat-num" id="r1-sum-score">0</div>
+                  <div class="r1-stat-label">Tổng điểm đạt được</div>
+                </div>
+                <div class="r1-stat-box">
+                  <div class="r1-stat-num" id="r1-sum-accuracy">0%</div>
+                  <div class="r1-stat-label">Tỉ lệ chính xác</div>
+                </div>
+              </div>
+
+              <div class="r1-stage-breakdown" id="r1-stage-breakdown"></div>
+              <p class="r1-summary-next">Sẵn sàng bước sang <strong>Phần 2: Giải Mã Ô Chữ Nghệ Thuật “TÁI SINH”</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 2: ROUND 2 — Ô CHỮ NGHỆ THUẬT (7 HÀNG -> "TÁI SINH")
+           ================================================================ -->
+      <section id="scene-round2" class="stage-scene" data-scene="round2" aria-hidden="true">
+        <div class="scene-bg scene-bg-round2" aria-hidden="true"></div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+
+        <div class="r2-stage-inner">
+          <!-- Upper 75%: 7 Horizontal Rows + Far-Left Diamond Badges -->
+          <div class="r2-board-zone">
+            <div class="r2-grid" id="r2-stage-grid"></div>
+          </div>
+
+          <!-- Lower 25%: Hexagonal Question Frame & Victory Keyword Summary -->
+          <div class="r2-bottom-zone">
+            <div class="r2-question-wrap" id="r2-stage-plaque">
+              <div class="r2-timer-dock" id="r2-timer-dock">
+                <div class="r2-timer-track">
+                  <div class="r2-timer-fill" id="r2-timer-fill"></div>
+                </div>
+                <div class="r2-timer-value" id="r2-timer-value">15s</div>
+              </div>
+              <div class="r2-hex-outer">
+                <div class="r2-hex-inner">
+                  <p class="r2-question-text" id="r2-stage-question-text"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="r2-victory-wrap" id="r2-stage-victory">
+              <div class="r2-victory-card">
+                <div class="r2-victory-header">
+                  <span class="r2-victory-tag">✦ TỪ KHÓA LỊCH SỬ PHỤC HƯNG ✦</span>
+                  <h2 class="r2-victory-keyword" id="r2-victory-keyword">TÁI SINH</h2>
+                </div>
+                <p class="r2-victory-message" id="r2-victory-message"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- One-time Pre-show Audio & Fullscreen Overlay -->
+  <div id="stage-unlock-overlay" class="stage-unlock-overlay" role="button" tabindex="0" aria-label="Click vào màn hình sân khấu để bật âm thanh">
+    <div class="unlock-card">
+      <div class="unlock-emblem" aria-hidden="true">❖</div>
+      <p class="unlock-title">Click vào màn hình sân khấu để bật âm thanh</p>
+      <p class="unlock-sub">Nhấn 1 lần trước giờ chiếu để mở khóa Web Audio API &amp; vào Toàn màn hình (F11)</p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/stage.js"></script>
+</body>
+</html>

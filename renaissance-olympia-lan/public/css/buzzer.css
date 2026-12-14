@@ -1,0 +1,483 @@
+/* ==========================================================================
+   RENAISSANCE OLYMPIA LAN — MOBILE BUZZER STYLESHEET (public/css/buzzer.css)
+   Zero-delay touch | 5 Clear Visual States | Round 2 Gold Keyword Button
+   ========================================================================== */
+
+:root {
+  --navy-bg: #071122;
+  --navy-card: #10203a;
+  --gold: #d4af37;
+  --gold-bright: #f7de8a;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 18%, #13284a 0%, #071122 68%, #040a14 100%);
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   STEP 1: TEAM SELECTION SCREEN
+   ========================================================================== */
+
+.select-screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 16px;
+}
+
+.select-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 20px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(16, 32, 58, 0.96) 0%, rgba(8, 17, 34, 0.98) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+  text-align: center;
+}
+
+.select-crest {
+  font-size: 26px;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.select-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f3e5ab;
+}
+
+.select-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.select-sub {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.conn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+
+.conn-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.conn-badge.is-online {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+}
+
+.conn-badge.is-online .conn-dot {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.conn-badge.is-offline {
+  border-color: rgba(248, 113, 113, 0.6);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+}
+
+.conn-badge.is-offline .conn-dot {
+  background: #ef4444;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.team-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 12px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #16294a 0%, #0d1a33 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.team-pick-btn:active {
+  transform: scale(0.97);
+}
+
+.team-pick-btn.has-device {
+  border-color: #34d399;
+  background: linear-gradient(155deg, #103338 0%, #0c1f29 100%);
+}
+
+.team-pick-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff6da;
+}
+
+.team-pick-score {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f4d87c;
+}
+
+.team-pick-status {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+}
+
+.team-pick-btn.has-device .team-pick-status {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+/* ==========================================================================
+   STEP 2: PLAY ARENA (GIANT BUZZER + ROUND 2 KEYWORD BUTTON)
+   ========================================================================== */
+
+.play-screen {
+  height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+  gap: 12px;
+}
+
+.play-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(15, 28, 52, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.play-team-meta {
+  min-width: 0;
+}
+
+.play-team-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.play-team-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 900;
+  color: #fff6dc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conn-mini {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.conn-mini.is-online { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.conn-mini.is-offline { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
+
+.play-round-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.play-round-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+
+.play-timer-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.play-timer-pill.is-urgent {
+  background: rgba(220, 38, 38, 0.3);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.play-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.play-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+.score-cap {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #f3e5ab;
+}
+
+.play-score-box strong {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.switch-team-btn {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #3c5173;
+  background: #182742;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Main Giant Buzzer Button */
+.buzzer-arena {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.buzzer-main-btn {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 240px;
+  border-radius: 26px;
+  border: 3px solid #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.buzzer-main-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.bz-icon {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.bz-title {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+
+.bz-sub {
+  font-size: 14.5px;
+  font-weight: 600;
+  opacity: 0.92;
+  line-height: 1.45;
+  max-width: 340px;
+}
+
+/* STATE 1: Chờ mở chuông (Muted dark gray, locked) */
+.buzzer-main-btn.state-waiting {
+  background: linear-gradient(160deg, #1f2937 0%, #111827 100%);
+  border-color: #374151;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* STATE 2: Sẵn sàng (Vivid crimson-emerald high-energy pulse!) */
+.buzzer-main-btn.state-ready {
+  background: radial-gradient(circle at 50% 30%, #ef4444 0%, #b91c1c 62%, #7f1d1d 100%);
+  border-color: #fecaca;
+  color: #ffffff;
+  box-shadow: 0 0 36px rgba(239, 68, 68, 0.72), inset 0 4px 18px rgba(255, 255, 255, 0.25);
+  animation: readyBreath 1.15s ease-in-out infinite;
+}
+
+@keyframes readyBreath {
+  0%, 100% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.65), inset 0 4px 18px rgba(255, 255, 255, 0.22); }
+  50% { box-shadow: 0 0 48px rgba(248, 113, 113, 0.95), inset 0 4px 24px rgba(255, 255, 255, 0.35); }
+}
+
+/* STATE 3: Giành quyền thành công (Radiant glowing liquid gold!) */
+.buzzer-main-btn.state-won {
+  background: linear-gradient(148deg, #fff5c4 0%, #f0c954 45%, #b88116 100%);
+  border-color: #ffffff;
+  color: #081324;
+  box-shadow: 0 0 44px rgba(247, 222, 138, 0.95);
+}
+
+/* STATE 4: Đội khác nhanh hơn (Deep midnight navy) */
+.buzzer-main-btn.state-other {
+  background: linear-gradient(160deg, #10254a 0%, #09152b 100%);
+  border-color: #3b82f6;
+  color: #dbeafe;
+  cursor: not-allowed;
+}
+
+/* STATE 5: Bị khóa lượt (Dark solemn crimson) */
+.buzzer-main-btn.state-locked {
+  background: linear-gradient(160deg, #450a14 0%, #26060b 100%);
+  border-color: #991b1b;
+  color: #fca5a5;
+  cursor: not-allowed;
+}
+
+/* Round 2 Gold Secondary Keyword Button */
+.keyword-btn-wrap {
+  flex: 0 0 auto;
+}
+
+.buzzer-keyword-btn {
+  width: 100%;
+  padding: 16px 16px;
+  border-radius: 16px;
+  border: 2px solid #fff0b5;
+  background: linear-gradient(135deg, #f8df86 0%, #d4a12c 52%, #a87512 100%);
+  color: #081324;
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.52);
+  transition: transform 0.08s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.buzzer-keyword-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.buzzer-keyword-btn.is-disabled {
+  background: linear-gradient(135deg, #2b2924 0%, #1c1b18 100%);
+  border-color: #57534e;
+  color: #a8a29e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.buzzer-keyword-btn.is-locked-kw {
+  background: linear-gradient(135deg, #450a14 0%, #2a070d 100%);
+  border-color: #991b1b;
+  color: #fca5a5;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.kw-title {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.kw-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.play-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: #64748b;
+  padding-bottom: 2px;
+}
